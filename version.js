@@ -1,1 +1,1 @@
-self.APP_VERSION = 'web-20261113-c9c0c17';
+self.APP_VERSION = 'web-20261209-11623cb';

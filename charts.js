@@ -95,13 +95,13 @@
     const rows = valid(data[kind]);
     const k = KIND[kind];
     if (!rows.length) {
-      host.innerHTML = head(kind) + `<p class="qc-note">${k.label} 자료가 없다.</p>`;
+      host.innerHTML = head(kind) + `<p class="qc-note">${k.label} 자료가 없습니다.</p>`;
       return;
     }
     const last = rows[rows.length - 1];
     const stale = data.status === 'stale';
     host.innerHTML = head(kind) +
-      (stale ? '<p class="qc-warn">오늘 수집에 실패해 이전 자료를 보여준다. 기준일을 확인할 것.</p>' : '') +
+      (stale ? '<p class="qc-warn">오늘 수집에 실패해 이전 자료를 보여 드립니다. 기준일을 확인해 주세요.</p>' : '') +
       `<div class="qc-note">${k.span} · ${rows.length}개 ${k.label} · 마지막 ${esc(longDate(last[0], kind))} 종가 ${fmt(last[4])}원</div>
        <div class="qc-legend"><span style="color:${UP}">■ 양봉</span><span style="color:${DOWN}">■ 음봉</span>${MA.map(([, p, c]) => `<span style="color:${c}">━ ${p}${k.unit}</span>`).join('')}</div>
        ${svg(rows, kind)}
@@ -147,8 +147,8 @@
     } catch (e) {
       if (!host.isConnected) return;
       const msg = e && e.kind === 'notfound'
-        ? '이 종목은 차트를 모으지 않았다 — 보드에 오른 종목만 매일 받는다.'
-        : '차트를 받지 못했다. 다른 정보는 계속 볼 수 있다.';
+        ? '이 종목은 차트를 모으지 않았습니다. 보드에 오른 종목의 차트만 매일 수집합니다.'
+        : '차트를 받지 못했습니다. 다른 정보는 계속 보실 수 있습니다.';
       host.innerHTML = head(state.kind) + `<p class="qc-note">${msg}</p>` +
         (e && e.kind === 'notfound' ? '' : '<button type="button" class="btn sm qc-retry">다시 불러오기</button>');
       const retry = host.querySelector('.qc-retry');
